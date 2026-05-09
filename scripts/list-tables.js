@@ -1,0 +1,6 @@
+const { Client } = require('pg')
+const c = new Client({ connectionString: 'postgresql://postgres:Coding*90@localhost:5432/portfolio_ai' })
+c.connect()
+  .then(() => c.query("SELECT tablename FROM pg_tables WHERE schemaname='public'"))
+  .then(r => { console.log(r.rows.map(x => x.tablename)); c.end() })
+  .catch(e => { console.error(e.message); c.end() })

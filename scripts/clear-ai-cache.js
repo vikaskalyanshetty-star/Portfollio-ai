@@ -1,0 +1,6 @@
+const { Client } = require('pg')
+const c = new Client({ connectionString: 'postgresql://postgres:Coding*90@localhost:5432/portfolio_ai' })
+c.connect()
+  .then(() => c.query('DELETE FROM "AiRecommendation"'))
+  .then(r => { console.log(`Cleared ${r.rowCount} cached recommendations.`); c.end() })
+  .catch(e => { console.error(e.message); c.end() })
